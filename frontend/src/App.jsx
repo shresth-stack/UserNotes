@@ -1,26 +1,25 @@
-import Navbar from "./components/Navbar";
-import Profile from "./components/Profile";
-import Notes from "./components/Notes";
+import { Routes, Route } from "react-router-dom";
+
+import Home from "./pages/Home";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
 
 function App() {
 
   return (
 
-    <div className="min-h-screen bg-gray-100">
+    <Routes>
 
-      <Navbar />
+      <Route path="/" element={<Home />} />
 
-      <div className="max-w-4xl mx-auto p-6">
+      <Route path="/login" element={<Login />} />
 
-        <Profile />
+      <Route path="/register" element={<Register />} />
 
-        <Notes />
-
-      </div>
-
-    </div>
+    </Routes>
 
   );
+
 }
 
 export default App;

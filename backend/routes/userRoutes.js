@@ -68,10 +68,12 @@ userRouter.post("/login", async (req, res) => {
         process.env.SECRET_KEY
       );
 
-      res.send({
-        message: "Login Successful",
-        token
-      });
+     res.send({
+  message: "Login Successful",
+  token,
+  name: user.name,
+  email: user.email
+});
 
     } else {
 

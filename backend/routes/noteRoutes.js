@@ -11,25 +11,43 @@ noteRouter.post("/", async (req, res) => {
 
   try {
 
+    const { title, content } = req.body;
+
+    if (!title.trim() || !content.trim()) {
+
+      return res.send({
+
+        message: "Title and Content are required"
+
+      });
+
+    }
+
     const note = new NoteModel({
-      ...req.body,
+
+      title,
+      content,
       userId: req.userId
+
     });
 
     await note.save();
 
     res.send({
+
       message: "Note Created"
+
     });
 
-  } catch (err) {
+  }
+
+  catch (err) {
 
     res.send(err);
 
   }
 
 });
-
 noteRouter.get("/", async (req, res) => {
 
   try {
